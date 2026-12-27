@@ -110,6 +110,10 @@ body.scroll-locked {
   contain: layout paint;
 }
 
+section[id] {
+  scroll-margin-top: 68px;
+}
+
 .continuous-reel-inner {
   width: 100%;
   height: 100%;
@@ -2095,61 +2099,110 @@ a {
 }
 
 @media (max-width: 768px) {
-  .site-nav__inner { padding: 14px 20px; }
+  .site-nav {
+    background: rgba(246, 244, 239, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .site-nav__inner { padding: 13px 18px; }
   .site-nav__links { display: none; }
-  .site-nav__toggle { display: inline-flex; }
+  .site-nav__toggle { display: inline-flex; min-width: 40px; min-height: 40px; align-items: center; justify-content: center; }
   .site-nav__drawer { display: flex; }
 
   .hero {
-    padding: 74px 20px 80px;
-    gap: 14px;
+    min-height: 100svh;
+    padding: 72px 20px 68px;
+    gap: 12px;
+    grid-template-rows: auto 1fr;
+    align-content: start;
   }
   .hero__left {
     gap: 14px;
+    min-height: auto;
   }
   .hero__poem {
-    font-size: 20px;
+    font-size: 21px;
     line-height: 1.18;
+    max-width: 280px;
+  }
+  .hero__identity {
+    gap: 8px;
+  }
+  .hero__title {
+    font-size: 32px;
+  }
+  .hero__tagline {
+    font-size: 14.5px;
+    max-width: 100%;
   }
   .hero__intro {
     font-size: 12.5px;
-    line-height: 1.5;
-  }
-  .cassette {
-    width: min(290px, 82vw);
+    line-height: 1.52;
+    max-width: 100%;
   }
   .hero__stage {
     padding-right: 0;
     min-height: 310px;
     align-items: flex-start;
-    padding-top: 18px;
+    padding-top: 22px;
+  }
+  .cassette {
+    width: min(296px, 82vw);
+    padding: 15px 17px 14px;
+  }
+  .cassette__label {
+    padding: 10px 13px 11px;
+  }
+  .cassette__title {
+    font-size: 27px;
+  }
+  .cassette__window {
+    width: 72%;
+    height: 48px;
+    padding: 0 10px;
+  }
+  .cassette__reel {
+    width: 30px;
+    height: 30px;
+  }
+  .cassette-pencil {
+    left: 25px;
+    height: 132px;
   }
   .cassette-pencil.is-docked {
     animation: none;
-    transform: translate(58px, 118px) rotate(16deg);
-    height: 92px;
+    height: 98px;
+    transform: translate(-12px, 114px) rotate(14deg);
   }
-  .pencil-shaft { height: 70px; }
+  .pencil-shaft { height: 76px; }
   .cassette-pencil.is-inserted {
-    height: 140px;
-    transform: translate(-50%, -100%) rotate(-56deg);
+    height: 136px;
+    transform: translate(-50%, -100%) rotate(-54deg);
+  }
+  .cassette__bottom-lip {
+    height: 36px;
+    margin-top: 10px;
+    gap: 22px;
   }
   .hero__click-hint {
-    left: 22%;
-    top: calc(100% + 48px);
+    left: 60%;
+    top: calc(100% + 50px);
     transform: translateX(-50%);
-    font-size: 17px;
+    font-size: 18px;
+    white-space: nowrap;
   }
   .hero__scroll-note {
     left: 50%;
     top: calc(100% + 36px);
     transform: translateX(-50%);
+    font-size: 19px;
     animation: none;
   }
   .hero__sound-cue {
     left: 50%;
-    bottom: 18px;
-    font-size: 14.5px;
+    bottom: 20px;
+    font-size: 13.5px;
+    padding: 6px 10px;
   }
   .cassette-spout-strip {
     display: none;
@@ -2158,33 +2211,102 @@ a {
   /* Native horizontal swipe on mobile for Story */
   .story-pin-outer {
     height: auto !important;
+    margin-top: 0;
   }
   .story-pin-sticky {
     position: relative;
     height: auto;
-    padding: 48px 0;
+    padding: 46px 0 36px;
   }
   .story-section__header {
-    padding: 0 20px;
+    padding: 8px 42px 8px 20px;
+    margin-bottom: 10px;
+    background: rgba(246, 244, 239, 0.94);
+    border-radius: 0;
+  }
+  .story-section__title {
+    font-size: 26px;
+  }
+  .story-section__controls {
+    gap: 7px;
+  }
+  .circle-arrow {
+    width: 34px;
+    height: 34px;
   }
   .story-track-viewport {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
   .story-track-viewport::-webkit-scrollbar {
     display: none;
   }
   .story-track {
-    padding: 24px 20px;
+    padding: 16px 42px 22px 20px;
+    gap: 16px;
     transform: none !important;
   }
   .story-card-wrap {
-    flex: 0 0 86vw;
-    scroll-snap-align: start;
+    flex: 0 0 82vw;
+    scroll-snap-align: center;
+    gap: 10px;
   }
   .story-card-wrap:nth-child(even) {
     margin-top: 0;
+  }
+  .tape-flip {
+    aspect-ratio: 4 / 3.3;
+  }
+  .tape-front__spine {
+    width: 44px;
+  }
+  .tape-front__spine span {
+    font-size: 22px;
+  }
+  .tape-front__poster-word {
+    top: 16px;
+    left: 18px;
+    font-size: 36px;
+  }
+  .tape-front__actions {
+    padding: 12px 12px;
+    gap: 6px;
+  }
+  .tape-btn-group {
+    gap: 6px;
+  }
+  .tape-action-btn {
+    padding: 7px 10px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  .tape-tag {
+    font-size: 9px;
+    padding: 3px 6px;
+  }
+  .tape-back {
+    padding: 14px 16px 12px;
+  }
+  .tape-back__lines {
+    gap: 5px;
+    padding: 6px 0;
+  }
+  .tape-back__line {
+    font-size: 13.5px;
+    line-height: 1.28;
+  }
+  .story-meta {
+    padding: 6px 10px 6px 8px;
+    background: rgba(246, 244, 239, 0.96);
+  }
+  .story-meta__title {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .story-meta__role {
+    font-size: 10px;
   }
   .story-start-callout {
     display: none;
@@ -2194,33 +2316,266 @@ a {
     transform: translateY(-50%) !important;
   }
 
-  .beyond-editorial__stage,
-  .beyond-mini-strip,
-  .social-stage__mantra {
-    padding-left: 0;
+  /* Airy Beyond section keeping right gutter strictly clear for the mobile film strip */
+  .beyond-editorial {
+    padding: 72px 0 88px;
   }
-  .social-stage,
-  .social-links-bar,
-  .about-section {
-    padding-left: 20px;
-    padding-right: 20px;
+  .beyond-editorial__stage {
+    padding: 0 42px 0 20px;
+    gap: 24px;
+  }
+  .beyond-editorial__poem {
+    font-size: 21px;
+  }
+  .beyond-editorial__headline {
+    font-size: 24px;
+  }
+  .beyond-editorial__hand {
+    font-size: 16.5px;
+  }
+  .beyond-editorial__hand svg {
+    width: 60px;
+    height: 24px;
+  }
+  .beyond-editorial__desc {
+    font-size: 13.5px;
+    line-height: 1.58;
+  }
+  .beyond-editorial__selector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .beyond-tab {
+    padding: 8px 10px;
+    font-size: 11px;
+    justify-content: flex-start;
+    text-align: left;
+    line-height: 1.25;
+  }
+  .beyond-feature-card__play {
+    width: 56px;
+    height: 56px;
   }
   .beyond-mini-strip {
+    padding: 0 42px 0 20px;
+    margin-top: 20px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .beyond-mini-card__label {
+    font-size: 10.5px;
+    padding: 12px 8px 6px;
+  }
+
+  /* Social section keeping left gutter strictly clear for the mobile film strip */
+  .social-section {
+    padding: 78px 0 92px;
+  }
+  .social-section__head {
+    margin-bottom: 24px;
+    padding: 0 24px 0 42px;
+  }
+  .social-section__title {
+    font-size: 32px;
+  }
+  .social-stage {
+    padding: 0 20px 0 42px;
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
   .social-stage__mantra {
     padding-left: 0;
+    text-align: center;
+    font-size: 22px;
+    line-height: 1.22;
   }
-  .social-stage,
-  .deck-card,
-  .about-section,
-  .about-highlights {
-    grid-template-columns: 1fr;
+  .deck-wrap {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 14px 20px;
+  }
+  .deck-stack {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    min-height: auto;
   }
   .deck-ghost { display: none; }
-  .social-links-bar { grid-template-columns: 1fr; }
-  .deck-key-cap { width: 42px; height: 28px; }
-  .site-footer { padding: 36px 20px 124px; }
+  .deck-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .deck-card__media {
+    aspect-ratio: 16 / 10;
+    padding: 18px;
+  }
+  .deck-card__play {
+    margin: 10px 0;
+    width: 44px;
+    height: 44px;
+  }
+  .deck-card__body {
+    padding: 18px 18px 20px;
+    gap: 10px;
+  }
+  .deck-card__headline {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+  .deck-card__text {
+    font-size: 13px;
+    line-height: 1.52;
+  }
+  .social-links-bar {
+    margin-top: 30px;
+    padding: 20px 20px 0 42px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .social-link-item {
+    padding: 12px 14px;
+  }
+
+  /* About section with crisp editorial portrait size clearing the right reel */
+  .about-section {
+    padding: 72px 42px 80px 20px;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    justify-items: center;
+  }
+  .about-frame {
+    width: min(192px, 56vw);
+    padding: 6px;
+  }
+  .about-copy {
+    width: 100%;
+    gap: 12px;
+  }
+  .about-copy__heading {
+    font-size: 22px;
+  }
+  .about-copy__desc {
+    font-size: 14px;
+    line-height: 1.62;
+  }
+  .about-highlights {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .about-highlights li {
+    font-size: 13.5px;
+  }
+
+  /* Final CTA */
+  .final-section {
+    padding: 132px 0 88px;
+  }
+  .final-section__content {
+    padding: 16px 22px;
+    gap: 14px;
+  }
+  .final-section__quote {
+    font-size: 27px;
+  }
+  .final-section__sub {
+    font-size: 14px;
+  }
+  .wispr-cta {
+    padding: 11px 20px 11px 12px;
+    font-size: 14px;
+    gap: 12px;
+  }
+
+  /* Compact Retro Tape Deck HUD so LCD shows full text cleanly on phones */
+  .tape-deck-hud {
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: calc(100vw - 16px);
+    padding: 5px 7px 6px;
+    gap: 7px;
+  }
+  .tape-deck__lcd {
+    height: 36px;
+    padding: 0 8px;
+    gap: 6px;
+  }
+  .tape-deck__lcd-left {
+    gap: 6px;
+  }
+  .tape-deck__status {
+    font-size: 9.5px;
+    letter-spacing: 0.03em;
+  }
+  .tape-deck__timer {
+    font-size: 9.5px;
+  }
+  .tape-deck__keys {
+    gap: 4px;
+  }
+  .deck-key-label {
+    font-size: 7px;
+    letter-spacing: 0.02em;
+  }
+  .deck-key-cap {
+    width: 38px;
+    height: 28px;
+  }
+
+  .site-footer {
+    padding: 36px 20px calc(104px + env(safe-area-inset-bottom));
+  }
+  .site-footer__nav {
+    gap: 18px 22px;
+  }
+  .site-footer__signature {
+    font-size: 17px;
+  }
+
+  .modal-backdrop {
+    padding: 14px;
+  }
+  .modal-panel--voice {
+    padding: 20px 16px;
+  }
+  .modal-title {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero {
+    padding: 68px 16px 64px;
+  }
+  .hero__poem {
+    font-size: 19px;
+  }
+  .hero__title {
+    font-size: 29px;
+  }
+  .cassette-pencil.is-docked {
+    transform: translate(-18px, 108px) rotate(14deg);
+  }
+  .hero__click-hint {
+    left: 62%;
+    font-size: 16.5px;
+  }
+  .deck-key-cap {
+    width: 34px;
+    height: 26px;
+  }
+  .tape-deck__status {
+    font-size: 8.8px;
+  }
+  .tape-front__spine {
+    width: 38px;
+  }
+  .tape-front__spine span {
+    font-size: 20px;
+  }
+  .tape-action-btn {
+    padding: 6px 8px;
+    font-size: 10.5px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

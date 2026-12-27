@@ -582,56 +582,69 @@
     const finalEl = absBox('.final-section');
     const quoteEl = absBox('.final-section__quote');
 
-    const startX = cassette ? cassette.cx - (isMob ? 4 : 8) : docW * 0.68;
+    const startX = cassette ? cassette.cx - (isMob ? 2 : 8) : docW * 0.68;
     // Start DEEP inside the cassette body so there is ZERO white gap as the cassette moves on scroll!
     const startY = cassette ? cassette.top + cassette.h * 0.58 : 380;
-    const edgeR = docW - (isMob ? 22 : 44);
-    const edgeL = isMob ? 22 : 44;
+    const edgeR = docW - (isMob ? 16 : 44);
+    const edgeL = isMob ? 16 : 44;
 
-    const pts = [
-      { x: startX, y: startY },
-      { x: startX, y: cassette ? cassette.bottom + 36 : startY + 180 },
-      { x: startX - (isMob ? 20 : 80), y: cassette ? cassette.bottom + 150 : startY + 300 },
-    ];
+    const pts = isMob
+      ? [
+          { x: startX, y: startY },
+          { x: startX, y: cassette ? cassette.bottom + 26 : startY + 150 },
+          { x: docW * 0.64, y: story ? story.top - 12 : startY + 230 },
+          { x: edgeR, y: story ? story.top + 48 : startY + 320 },
+        ]
+      : [
+          { x: startX, y: startY },
+          { x: startX, y: cassette ? cassette.bottom + 36 : startY + 180 },
+          { x: startX - 80, y: cassette ? cassette.bottom + 150 : startY + 300 },
+        ];
     if (story) {
-      const bandTop = story.top + 48;
-      const bandBot = story.bottom - 48;
-      pts.push({ x: docW * 0.62, y: bandTop - 10 });
-      pts.push({ x: edgeR, y: bandTop + 140 });
-      pts.push({ x: edgeR - 18, y: bandTop + (bandBot - bandTop) * 0.38 });
-      pts.push({ x: edgeR, y: bandTop + (bandBot - bandTop) * 0.72 });
-      pts.push({ x: edgeR - 20, y: bandBot });
+      const bandTop = story.top + (isMob ? 110 : 48);
+      const bandBot = story.bottom - (isMob ? 24 : 48);
+      if (!isMob) {
+        pts.push({ x: docW * 0.62, y: bandTop - 10 });
+        pts.push({ x: edgeR, y: bandTop + 140 });
+      }
+      pts.push({ x: edgeR - (isMob ? 0 : 18), y: bandTop + (bandBot - bandTop) * 0.42 });
+      pts.push({ x: edgeR, y: bandTop + (bandBot - bandTop) * 0.78 });
+      pts.push({ x: edgeR - (isMob ? 0 : 20), y: bandBot });
     }
     if (beyond && social) {
       const gapY = (beyond.bottom + social.top) / 2;
-      pts.push({ x: edgeR - 8, y: beyond.top + beyond.h * 0.48 });
-      pts.push({ x: edgeR - 22, y: beyond.bottom + 24 });
-      pts.push({ x: docW * 0.56, y: gapY });
-      pts.push({ x: edgeL + 26, y: gapY + 12 });
+      pts.push({ x: edgeR - (isMob ? 0 : 8), y: beyond.top + beyond.h * 0.48 });
+      pts.push({ x: edgeR - (isMob ? 2 : 22), y: beyond.bottom + (isMob ? 10 : 24) });
+      pts.push({ x: docW * 0.52, y: gapY });
+      pts.push({ x: edgeL + (isMob ? 2 : 26), y: gapY + (isMob ? 6 : 12) });
     }
     if (social && about) {
       const gapY = (social.bottom + about.top) / 2;
       pts.push({ x: edgeL, y: social.top + social.h * 0.5 });
-      pts.push({ x: edgeL + 24, y: social.bottom + 22 });
-      pts.push({ x: docW * 0.48, y: gapY });
-      pts.push({ x: edgeR - 22, y: gapY + 10 });
+      pts.push({ x: edgeL + (isMob ? 2 : 24), y: social.bottom + (isMob ? 10 : 22) });
+      pts.push({ x: docW * 0.5, y: gapY });
+      pts.push({ x: edgeR - (isMob ? 2 : 22), y: gapY + (isMob ? 6 : 10) });
     }
     if (about && finalEl) {
       const quoteTop = quoteEl ? quoteEl.top : finalEl.top + 180;
       const openBandY = (about.bottom + quoteTop) / 2;
-      pts.push({ x: edgeR + 24, y: about.top + about.h * 0.48 });
-      pts.push({ x: edgeR - 18, y: about.bottom + 20 });
-      pts.push({ x: docW * 0.58, y: openBandY + 4 });
-      pts.push({ x: docW * 0.24, y: openBandY + 10 });
-      pts.push({ x: -110, y: openBandY - 10 });
+      pts.push({ x: edgeR + (isMob ? 0 : 24), y: about.top + about.h * 0.48 });
+      pts.push({ x: edgeR - (isMob ? 2 : 18), y: about.bottom + (isMob ? 8 : 20) });
+      pts.push({ x: docW * 0.56, y: openBandY + 2 });
+      pts.push({ x: docW * 0.24, y: openBandY + 6 });
+      pts.push({ x: -110, y: openBandY - 8 });
     }
 
     reelDocH = Math.max(1, docH);
     const d = catmullRomPath(pts);
-    const stripW = isMob ? 40 : 54;
-    const fw = isMob ? 28 : 40;
-    const fh = isMob ? 20 : 28;
-    const step = isMob ? 42 : 56;
+    const stripW = isMob ? 26 : 54;
+    const fw = isMob ? 19 : 40;
+    const fh = isMob ? 13.5 : 28;
+    const step = isMob ? 29 : 56;
+    const holeW = isMob ? 3.4 : 6;
+    const holeH = isMob ? 2.4 : 4.2;
+    const holeDx = isMob ? [-6.5, 0, 6.5] : [-12, 0, 12];
+    const holeInset = isMob ? 3.0 : 5.6;
 
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
@@ -689,12 +702,12 @@
       wg.appendChild(im);
 
       [-1, 1].forEach((side) => {
-        const py = side * (stripW / 2 - 5.6) - 2.1;
-        [-12, 0, 12].forEach((dx) => {
+        const py = side * (stripW / 2 - holeInset) - holeH / 2;
+        holeDx.forEach((dx) => {
           const h = document.createElementNS(ns, 'rect');
-          h.setAttribute('x', String(dx - 3)); h.setAttribute('y', String(py));
-          h.setAttribute('width', '6'); h.setAttribute('height', '4.2');
-          h.setAttribute('rx', '1'); h.setAttribute('fill', '#f6f4ef');
+          h.setAttribute('x', String(dx - holeW / 2)); h.setAttribute('y', String(py));
+          h.setAttribute('width', String(holeW)); h.setAttribute('height', String(holeH));
+          h.setAttribute('rx', isMob ? '0.6' : '1'); h.setAttribute('fill', '#f6f4ef');
           wg.appendChild(h);
         });
       });
